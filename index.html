@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주식회사 아센로</title>
+<meta name="description" content="주식회사 아센로는 AI 기반 부동산 개발사업 수지분석·위험검증 및 의사결정 지원 플랫폼을 개발합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--navy:#0a2350;--blue:#1d55e5;--mid:#7da2ff;--pale:#c9d8ff;--teal:#2fd0bd;--red:#ff6b70;--ink:#0d1f42;--soft:#4b5a78;--line:#d5ddec}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:400 17px/1.7 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul,figure{margin:0;padding:0}
+h1,h2,h3{font-weight:700;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.3}
+h3{font-size:20px;line-height:1.45}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mid);outline-offset:3px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.lead{max-width:36em;margin-top:18px;color:var(--soft)}
+.fine{font-size:14px;line-height:1.6;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:0;border-radius:6px;background:var(--blue);color:#fff;font:inherit;font-weight:500;text-decoration:none;cursor:pointer}
+.btn:hover{background:#1646c4}
+
+.draft{background:var(--pale);color:var(--navy);font-size:14px;text-align:center;padding:7px 20px}
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:32px;min-height:64px}
+.logo{display:flex;align-items:center;gap:9px;margin-right:auto;font-weight:700;font-size:20px;text-decoration:none}
+.links{display:flex;gap:28px;font-size:16px}
+.links a{padding:10px 0;text-decoration:none}
+.links a:hover{text-decoration:underline;text-underline-offset:6px}
+.menu{display:none}
+
+.hero{background:var(--navy);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:end}
+.say{padding:64px 0 60px}
+h1{font-size:clamp(34px,4.4vw,54px);line-height:1.24}
+.say .lead{color:#c5d2ee}
+.pick{margin-top:34px;display:grid;gap:14px}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:60px minmax(0,1fr);align-items:center;gap:12px}
+legend{float:left;padding:0;font-weight:500}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid #4b6499;border-radius:6px;overflow:hidden}
+.seg label{position:relative;display:grid;place-items:center;min-height:44px;font-size:15px;cursor:pointer}
+.seg label+label{border-left:1px solid #4b6499}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg label:has(:checked){background:#fff;color:var(--navy);font-weight:700}
+.seg label:has(:focus-visible){outline:3px solid var(--mid);outline-offset:-3px}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
+.res dt{font-size:15px;color:#c5d2ee}
+.res dd{font-size:clamp(25px,3vw,36px);font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}
+.res small{display:block;font-size:14px;font-weight:400;color:#c5d2ee;white-space:normal}
+.up{color:var(--teal)}.down{color:var(--red)}
+.hero .fine{margin-top:22px;color:#aebfe2}
+#tower{display:block;width:100%;height:auto;max-height:640px}
+#tower text{font:500 17px "IBM Plex Sans KR",sans-serif;fill:#fff}
+#tower .b{font-weight:700}
+
+section.band{padding:104px 0}
+.coop{background:var(--blue);color:#fff}
+.coop .lead,.coop .fine{color:#e3ebff}
+.bars{margin-top:48px;display:grid;gap:18px}
+.bar{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:24px;align-items:center}
+.bar b{display:block;font-weight:500}
+.bar div{display:flex;align-items:center;gap:14px}
+.bar i{display:block;height:52px;background:#fff}
+.bar:first-child i{background:transparent;border:2px dashed #fff}
+.bar strong{font-size:24px;white-space:nowrap}
+.coop .fine{margin-top:32px;max-width:52em}
+
+.now figure{margin-top:48px}
+#shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+figcaption{margin-top:12px}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin-top:56px}
+.feat h3{padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.feat ul{list-style:none}
+.feat li{padding:13px 0;border-bottom:1px solid var(--line);line-height:1.55}
+.feat li span{display:block;font-size:15px;color:var(--soft)}
+.feat .later h3{color:var(--soft);border-bottom-style:dashed;border-color:var(--soft)}
+.feat .later li{color:var(--soft)}
+
+.feat .fine{margin-top:14px}
+.say .lead strong{color:#fff;font-weight:500}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;margin-top:56px}
+.pair img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+.pair p{margin-top:12px}
+.biz{background:var(--navy);color:#fff}
+.biz .rows{margin-top:44px;border-top:2px solid #fff}
+.biz .rows>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px;padding:26px 0;border-bottom:1px solid #34497a}
+.biz .other{margin-top:28px;color:#c5d2ee}.biz .other b{margin-right:10px;font-weight:500;color:#fff}
+.biz .fine{margin-top:10px;color:#aebfe2}
+
+.who{background:#eef3ff}
+.who .rows{margin-top:44px;border-top:2px solid var(--ink)}
+.who .rows>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px;padding:26px 0;border-bottom:1px solid #b9c7e4}
+.who .lead{max-width:44em}
+
+.co .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:start}
+.co dl div{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}
+.co dl div:first-child{border-top:2px solid var(--ink)}
+.co dt{font-weight:500;color:var(--soft)}
+
+footer{background:var(--navy);color:#c5d2ee;font-size:14px}
+footer .wrap{border-top:1px solid #34497a;padding:28px 0 44px;display:grid;gap:6px}
+[hidden]{display:none!important}
+
+@media(max-width:900px){
+ .feat{grid-template-columns:minmax(0,1fr);gap:44px}
+ .hero .wrap,.co .split,.pair{grid-template-columns:minmax(0,1fr);gap:40px}
+ .hero .wrap{gap:0}.say{padding:44px 0 20px}
+ #tower{max-width:460px;margin-inline:auto}#tower text{font-size:21px}
+ section.band{padding:72px 0}
+}
+@media(max-width:700px){
+ .links{display:none}
+ .menu{display:block;position:relative}
+ .menu summary{list-style:none;display:grid;place-items:center;min-height:44px;padding:0 4px;cursor:pointer;font-weight:500}
+ .menu summary::-webkit-details-marker{display:none}
+ .menu nav{position:absolute;right:0;top:54px;width:190px;padding:8px 0;background:#fff;color:var(--ink);border-radius:6px;box-shadow:0 10px 30px #0006}
+ .menu nav a{display:block;padding:11px 18px;text-decoration:none}
+ .co dl{font-size:16px}.co dl div{gap:10px}
+ .bar{grid-template-columns:minmax(0,1fr);gap:6px}.bar i{height:40px}
+ .feat{grid-template-columns:minmax(0,1fr);gap:44px}
+ .who .rows>div,.biz .rows>div{grid-template-columns:minmax(0,1fr);gap:8px}
+ fieldset{grid-template-columns:52px minmax(0,1fr);gap:8px}.res{gap:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#7da2ff" d="M1 28 13 4h7L8 28zm11 0 9-18 10 18h-8l-2-5-2 5z"/></svg>ASENRO</a>
+<nav class="links" aria-label="주요 메뉴"><a href="#platform">플랫폼</a><a href="#who">이용 대상</a><a href="#company">회사 소개</a><a href="#business">사업 내용</a><a href="#info">사업자 정보</a></nav>
+<details class="menu"><summary>메뉴</summary><nav aria-label="주요 메뉴"><a href="#platform">플랫폼</a><a href="#who">이용 대상</a><a href="#company">회사 소개</a><a href="#business">사업 내용</a><a href="#info">사업자 정보</a></nav></details>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+<div class="say">
+<h1>땅을 계약하기 전에 분양가가 내려간 경우부터 보세요</h1>
+<p class="lead">주식회사 아센로는 <strong>AI 기반 부동산 개발사업 수지분석·위험검증 및 의사결정 지원 플랫폼</strong>을 개발하고 있습니다. 조건이 나빠지면 얼마가 남는지, 어느 달에 돈이 모자라는지 계약 전에 확인하도록 돕습니다.</p>
+<div class="pick">
+<fieldset><legend>분양가</legend><div class="seg" id="segP"></div></fieldset>
+<fieldset><legend>공사비</legend><div class="seg" id="segC"></div></fieldset>
+</div>
+<dl class="res" aria-live="polite">
+<div><dt>추정 세전이익</dt><dd id="profit"></dd><small id="rate"></small></div>
+<div><dt>토지비 상한 추정</dt><dd id="cap"></dd><small>목표수익률 15%를 가정, 현재 토지비 9억 원</small></div>
+</dl>
+<p class="fine">8세대 다세대주택을 가정한 가상 사업입니다. 투자 판단용이 아닌 참고 추정이며, 감정가격이나 매입 권고가 아닙니다.</p>
+</div>
+<svg id="tower" viewBox="0 0 520 560" role="img" aria-labelledby="towerT"><title id="towerT"></title><g id="draw"></g></svg>
+</div></section>
+
+<section class="band now" id="platform"><div class="wrap">
+<h2>지금은 내부 시험판으로 계산 결과를 검증하고 있습니다</h2>
+<p class="lead">숫자는 계산식으로만 구합니다. AI는 자료를 읽고 결과를 설명하는 일을 돕도록 만들고 있으며, 입력값은 담당자가 확인합니다. 고객용 온라인 서비스는 아직 제공하지 않습니다.</p>
+<figure><div id="shot"></div><figcaption class="fine">내부 시험판 V2.4.3의 월별 자금수지 화면. 640세대 지역주택조합을 가정한 가상 사업이며 실제 사업의 자료가 아닙니다.</figcaption></figure>
+<div class="pair"><img src="images/v243-sens.png" width="1104" height="582" alt="분양가와 공사비를 각각 -10%에서 +10%까지 바꾼 세전손익 표. 현재 조건은 11.12억 원 적자, 분양가가 5% 오르면 63.91억 원 이익, 5% 내리면 86.29억 원 적자">
+<div><h3>이익과 자금은 따로 봅니다</h3><p>같은 가상 사업에서 분양가가 5% 내리면 적자는 11.12억 원에서 86.29억 원으로 커집니다. 손익이 맞는 사업도 돈이 들어오는 달과 나가는 달이 어긋나면 멈출 수 있어, 모자라는 달과 금액을 함께 찾습니다.</p></div></div>
+<div class="feat">
+<div><h3>지금 작동하는 기능</h3>
+<ul>
+<li>사업 유형별 수지 계산<span>지역주택조합, 소규모 개발, 공동주택, 주상복합, 오피스텔, 상가. 민간임대협동조합은 초안</span></li>
+<li>분양가, 공사비, 금리에 따른 손익 비교</li>
+<li>월별 자금수지와 대출별 실행·상환</li>
+<li>빠지거나 겹친 비용을 찾는 위험 점검<span>정해 둔 규칙으로 확인</span></li>
+<li>기존 엑셀 수지표와 항목별 비교</li>
+<li>Word, PDF, 엑셀 보고서</li>
+</ul></div>
+<div class="later"><h3>내부 시험 중인 AI 기능</h3>
+<ul>
+<li>사업자료에서 필요한 값 찾기</li>
+<li>말로 물은 조건을 해석해 비교하기</li>
+<li>자료와 수지표가 다른 곳 찾기</li>
+<li>검토보고서 문장 쓰기</li>
+</ul>
+<p class="fine">정확도를 확인하기 전이라 성능 수치는 밝히지 않습니다.</p></div>
+<div class="later"><h3>앞으로 만들 기능 (계획)</h3>
+<ul>
+<li>로그인과 온라인 자료 보관</li>
+<li>주변 시장 자료 조사</li>
+<li>사업계획서 초안 작성</li>
+<li>조합원 안내자료 작성</li>
+<li>고객용 서비스 공개와 온라인 결제</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band coop" id="coop"><div class="wrap">
+<h2>조합원분까지 일반분양가로 계산하면 이익이 부풀려집니다</h2>
+<p class="lead">지역주택조합은 조합원 분양가와 일반분양가가 다릅니다. 둘을 나누면 같은 사업에서 남는 금액이 크게 달라집니다.</p>
+<div class="bars" id="bars"></div>
+<p class="fine">모두 일반분양가로 팔면 320억 원, 총사업비가 280억 원인 가상 사업입니다. 분양 물량의 60%를 조합원분으로, 총사업비 가운데 공사비를 160억 원으로 가정했습니다. 막대는 분양수입에서 총사업비를 뺀 금액입니다.</p>
+</div></section>
+
+<section class="band who" id="who"><div class="wrap">
+<h2>숫자가 바뀔 때마다 다시 계산하고 설명해야 하는 분들을 위해 개발합니다</h2>
+<div class="rows">
+<div><h3>지역주택조합과 업무대행사</h3><p>공사비나 분양가가 바뀌었을 때 사업 손익과 조합원 부담이 어떻게 달라지는지 확인하고 설명할 때.</p></div>
+<div><h3>소규모 개발사업자와 토지주</h3><p>토지를 계약하기 전에 목표수익률에 맞는 토지비 수준과 손익분기를 가늠할 때.</p></div>
+<div><h3>민간임대협동조합</h3><p>모집신고 전 사업계획 단계에서 수지와 일정을 점검할 때. 조합원 모집에는 관여하지 않습니다.</p></div>
+</div>
+</div></section>
+
+<section class="band co" id="company"><div class="wrap split">
+<h2>부동산 개발 현장에서 약 18년 일한 대표가 계산 기준을 세웁니다</h2>
+<div><p>비용 하나가 빠지거나 분양가가 바뀌면 수지표와 보고서를 모두 다시 맞춰야 했습니다. 아센로는 그 반복 작업을 줄이고, 어떤 가정에서 나온 숫자인지 누구나 확인할 수 있게 하려고 만든 소프트웨어 회사입니다.</p>
+<p style="margin-top:16px">대표 이동언은 전자계산학을 전공했고 2008년부터 부동산 개발 기획과 분양 실무를 해 왔습니다.</p></div>
+</div></section>
+
+<section class="band biz" id="business"><div class="wrap">
+<h2>사업 내용</h2>
+<div class="rows">
+<div><h3>개발사업 의사결정 지원 플랫폼</h3><p><b>개발 중.</b> 부동산 개발사업의 수지를 추정하고 위험을 점검하는 소프트웨어입니다. 아센로의 중심 사업입니다.</p></div>
+<div><h3>개발사업 자료 검토</h3><p><b>운영 중.</b> 수지분석표와 사업계획서 작성, 사업성 검토 의견서를 크몽에서 의뢰받아 직접 작성합니다.<span id="kmong" hidden> <a>크몽에서 보기</a></span></p></div>
+</div>
+<p class="other"><b>다른 수익사업</b> 해외·국내 구매대행. 플랫폼과 따로 운영합니다.</p>
+<p class="fine">아센로는 부동산을 직접 개발하거나 매매·중개하지 않으며, 투자를 권유하지 않습니다.</p>
+</div></section>
+
+<section class="band co" id="info"><div class="wrap split">
+<div><h2>사업자 정보</h2>
+<h3 id="notice" style="margin-top:44px">회사 공고</h3><p class="lead" style="margin-top:8px">현재 게재한 공고가 없습니다.</p>
+<h3 style="margin-top:32px">정관</h3><p class="lead" style="margin-top:8px"><a href="company/articles.html">2026년 12월 29일 개정 정관 보기</a></p></div>
+<dl>
+<div><dt>회사명</dt><dd>주식회사 아센로 (ASENRO)</dd></div>
+<div><dt>대표자</dt><dd>이동언</dd></div>
+<div><dt>설립</dt><dd>2026년 10월 21일</dd></div>
+<div id="biz"><dt>사업자등록번호</dt><dd></dd></div>
+<div><dt>본점</dt><dd>서울특별시 강북구 한천로155길 43, 에이동 222호·223호 (수유동, 수유벽산아파트상가)</dd></div>
+<div id="mail"><dt>이메일</dt><dd></dd></div>
+</dl>
+</div></section>
+</main>
+<footer><div class="wrap">
+<span>주식회사 아센로 | 대표 이동언 | 서울특별시 강북구 한천로155길 43, 에이동 222호·223호</span>
+<span>사업자등록번호 264-86-04002 | asenro1023@gmail.com</span>
+<span>이 사이트의 계산 결과는 가상 사업으로 만든 참고 추정이며 투자 판단에 쓸 수 없습니다.</span>
+<span>© 2026 주식회사 아센로</span>
+</div></footer>
+
+<script>
+{
+// ── 공개 전에 채울 값 ─────────────────────────
+const SITE={
+ draft:false,       // 공개할 때 false
+ bizNo:'264-86-04002',          // 사업자등록번호
+ email:'asenro1023@gmail.com', // 문의받을 이메일
+ kmongUrl:'',       // 크몽 전문가 페이지 주소
+ // 프로그램 화면. 새 버전이 나오면 images 폴더의 그림 두 장과 설명만 바꾸면 됨
+ shot:{pc:'images/v243-cash.png',mobile:'images/v243-cash-mobile.png',alt:'가상 조합 사업의 월별 자금수지. 최대 대출잔액 1,100억 원, 2027년 8월에 125.85억 원 부족, 세전손익 11.12억 원 적자와 월별 현금·대출잔액 그래프를 보여 줌'},
+}
+const $=i=>document.getElementById(i)
+document.querySelectorAll('[data-draft]').forEach(e=>e.hidden=!SITE.draft)
+$('shot').innerHTML=`<picture><source media="(max-width:700px)" srcset="${SITE.shot.mobile}"><img src="${SITE.shot.pc}" alt="${SITE.shot.alt}"></picture>`
+for(const [i,v] of [['biz',SITE.bizNo||(SITE.draft?'공개 전에 넣을 항목':'')],['mail',SITE.email]]){$(i).hidden=!v;$(i).querySelector('dd').textContent=v}
+if(SITE.kmongUrl){$('kmong').hidden=false;$('kmong').querySelector('a').href=SITE.kmongUrl}
+const menu=document.querySelector('.menu');menu.addEventListener('click',e=>{if(e.target.closest('a'))menu.open=false})
+
+// ── 첫 화면: 가상 다세대 8세대의 결과값(만 원) ─────
+// 분양가 변동,공사비 변동 : [분양수입, 토지비, 공사비, 총사업비, 세전이익, 토지비 상한]
+const DATA={
+'-10,-5':[237600,90000,114000,233196,4404,66583],
+'-10,0':[237600,90000,120000,239669,-2069,60816],
+'-10,5':[237600,90000,126000,246142,-8542,54960],
+'-10,10':[237600,90000,132000,252614,-15014,49085],
+'-10,20':[237600,90000,144000,265560,-27960,37309],
+'-5,-5':[250800,90000,114000,233362,17438,76579],
+'-5,0':[250800,90000,120000,239835,10965,70862],
+'-5,5':[250800,90000,126000,246307,4493,65127],
+'-5,10':[250800,90000,132000,252780,-1980,59339],
+'-5,20':[250800,90000,144000,265726,-14926,47601],
+'0,-5':[264000,90000,114000,233527,30473,86521],
+'0,0':[264000,90000,120000,240000,24000,80838],
+'0,5':[264000,90000,126000,246473,17527,75131],
+'0,10':[264000,90000,132000,252946,11054,69414],
+'0,20':[264000,90000,144000,265891,-1891,57858],
+'5,-5':[277200,90000,114000,233693,43507,96454],
+'5,0':[277200,90000,120000,240166,37034,90771],
+'5,5':[277200,90000,126000,246638,30562,85088],
+'5,10':[277200,90000,132000,253111,24089,79399],
+'5,20':[277200,90000,144000,266057,11143,67961],
+'10,-5':[290400,90000,114000,233858,56542,106387],
+'10,0':[290400,90000,120000,240331,50069,100703],
+'10,5':[290400,90000,126000,246804,43596,95020],
+'10,10':[290400,90000,132000,253277,37123,89337],
+'10,20':[290400,90000,144000,266222,24178,77952]
+}
+const word=n=>n?(n>0?'+':'−')+Math.abs(n)+'%':'기준'
+const seg=(id,name,list)=>$(id).innerHTML=list.map(n=>`<label><input type="radio" name="${name}" value="${n}"${n?'':' checked'}>${word(n)}</label>`).join('')
+seg('segP','p',[-10,-5,0,5,10]);seg('segC','c',[-5,0,5,10,20])
+const won=n=>{const a=Math.abs(n),s=n<0?'−':'';return s+(a>=10000?(a/10000).toFixed(2)+'억 원':a.toLocaleString('ko-KR')+'만 원')}
+const eok=n=>(n/10000).toFixed(1)+'억'
+const S=16.6/10000,G=560,X=16,W=290
+function tower([rev,land,build,total,profit]){
+ const y=v=>G-v*S,parts=[['토지비',land,'#1d55e5'],['공사비',build,'#7da2ff'],['기타',total-land-build,'#c9d8ff']]
+ let s='',at=0;const marks=[]
+ const box=(v0,v1,c,o='')=>`<rect x="${X}" y="${y(v1)}" width="${W}" height="${Math.max(0,(v1-v0)*S)}" fill="${c}" ${o}/>`
+ for(const [n,v,c] of parts){s+=box(at,at+v,c);marks.push([n+' '+eok(v),at+v/2]);at+=v}
+ if(profit>=0){s+=box(total,rev,'#2fd0bd')}
+ // 창문: 층마다 두 세대
+ const fh=rev*S/4
+ for(let f=0;f<4;f++)for(let u=0;u<2;u++){const bx=X+u*W/2,top=G-(f+1)*fh
+  for(const wx of [22,82])s+=`<rect x="${bx+wx}" y="${top+fh*.27}" width="42" height="${fh*.46}" fill="#0a2350" opacity=".82"/>`}
+ for(let f=1;f<4;f++)s+=`<path d="M${X} ${G-f*fh}h${W}" stroke="#0a2350" stroke-width="3"/>`
+ s+=`<path d="M${X+W/2} ${G}V${y(rev)}" stroke="#0a2350" stroke-width="3"/>`
+ if(profit<0)s+=box(rev,total,'#ff6b70')
+ // 지붕선 = 분양수입
+ s+=`<path d="M${X-16} ${y(rev)}H${X+W+16}" stroke="#fff" stroke-width="4"/>`
+ marks.push([profit<0?'적자 '+won(-profit):'이익 '+won(profit),(rev+total)/2,profit<0?'#ff6b70':'#2fd0bd'])
+ let prev=1e9
+ for(const [t,v,c] of marks){const at=y(v),ty=Math.min(at,prev-31);prev=ty
+  s+=`<path d="M${X+W+2} ${at}L${X+W+26} ${ty}" stroke="${c||'#8fa5d3'}" fill="none"/><text x="${X+W+34}" y="${ty+6}"${c?` class="b" style="fill:${c}"`:''}>${t}</text>`}
+ s+=`<text x="${X}" y="${Math.min(y(rev),y(total))-16}">${profit<0?'흰 선이 분양수입 ':'분양수입 '}${eok(rev)}</text>`
+ $('draw').innerHTML=s
+}
+let now=null,raf
+const calm=matchMedia('(prefers-reduced-motion:reduce)')
+function show(){
+ const v=n=>document.querySelector(`[name=${n}]:checked`).value,to=DATA[v('p')+','+v('c')],loss=to[4]<0
+ $('profit').textContent=won(to[4]);$('profit').className=loss?'down':'up'
+ $('rate').textContent=`총사업비 ${eok(to[3])} 대비 ${(to[4]/to[3]*100).toFixed(1).replace('-','−')}%`
+ $('cap').textContent=won(to[5])
+ $('towerT').textContent=`분양수입 ${eok(to[0])} 가운데 토지비 ${eok(to[1])}, 공사비 ${eok(to[2])}, 기타 비용을 빼면 ${loss?'적자':'이익'} ${won(Math.abs(to[4]))}`
+ cancelAnimationFrame(raf)
+ if(!now||calm.matches){now=to;return tower(to)}
+ const from=now,t0=performance.now(),step=t=>{const k=Math.min(1,Math.max(0,(t-t0)/380)),e=1-(1-k)**3;now=k<1?from.map((a,i)=>Math.round(a+(to[i]-a)*e)):to;tower(now);if(k<1)raf=requestAnimationFrame(step)}
+ raf=requestAnimationFrame(step)
+}
+document.querySelector('.pick').addEventListener('change',show);show()
+
+// ── 조합 사업 예시(억 원) ─────────────────────
+const bars=[['조합원분을 구분하지 않으면',40],['조합원 분양가가 일반의 85%이면',11.2],['여기에 공사비가 5% 오르면',3.2],['조합원 분양가가 일반의 80%이면',1.6]]
+$('bars').innerHTML=bars.map(([n,v])=>`<div class="bar"><b>${n}</b><div><i style="width:${v/40*78}%"></i><strong>${v}억 원</strong></div></div>`).join('')
+
+}
+</script>
+</body>
+</html>
